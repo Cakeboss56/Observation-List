@@ -94,19 +94,41 @@ class Observation {
     }
 };
 
-class Patient {
-    // Instance Variables
-    private: Identity identity;
-};
-
 class ObservationList {
     // Instance Variables
     private: vector<Observation*> observations;
 
     // Constructors
     public: ObservationList() {
-        observations = new vector<Observation*>;
     }
 
-    // 
-}
+    // Methods
+    public: void add(Observation* observation) {
+        this->observations.push_back(observation);
+    }
+};
+
+class Patient {
+    // Instance Variables
+    private: Identity identity;
+    private: ObservationList observationList;
+
+    // Constructors
+    public: Patient(Identity identity) : identity(identity) {
+    }
+
+    // Getters
+    public: Identity getIdentity() {
+        return this->identity;
+    }
+
+    public: ObservationList& getObservationList() {
+        return this->observationList;
+    }
+
+    // Methods
+    public: void addObservaion(Observation* observation) {
+        this->observationList.add(observation);
+    }
+};
+
