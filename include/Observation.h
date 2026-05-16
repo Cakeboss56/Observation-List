@@ -18,6 +18,7 @@ class Observation {
     public: string getTag() const;
     public: string getData() const;
 
+    public: bool matches(Observation other);
     public: string toString() const;
 };
 #endif

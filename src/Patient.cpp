@@ -12,6 +12,10 @@ Identity Patient::getIdentity() const {
     return this->identity;
 }
 
+vector<Observation> Patient::getObservations() const {
+    return this->observations;
+}
+
 // Methods
 bool Patient::matches(const Patient& other) const {
     return this->identity.matches(other.identity);

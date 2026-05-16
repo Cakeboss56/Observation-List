@@ -27,6 +27,13 @@ string Observation::getData() const {
 }
 
 // Methods
+bool matches(Observation other) const {
+    return (this->time == other.getTime())
+    && (this->tag == other.getTag())
+    && (this->data == other.getData());
+}
+
+
 string Observation::toString() const {
     return to_string(this->time) 
     + ", " 

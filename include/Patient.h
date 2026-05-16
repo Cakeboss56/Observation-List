@@ -16,6 +16,7 @@ class Patient {
     public: Patient(Identity identity, vector<Observation> Observations);
 
     public: Identity getIdentity() const;
+    public: vector<Observation> getObservations() const;
 
     public: bool matches(const Patient& other) const;
     public: bool isLessThan(const Patient& other) const;
