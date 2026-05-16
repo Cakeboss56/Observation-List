@@ -2,6 +2,7 @@
 #define OBSERVATION_H
 
 #include <string>
+#include <ctime>
 
 using namespace std;
 
@@ -9,13 +10,13 @@ using namespace std;
 class Observation {
     private: time_t time;
     private: string tag;
-    private: string value;
+    private: string data;
 
-    public: Observation(time_t time, string tag, string value);
+    public: Observation(time_t time, string tag, string data);
 
     public: time_t getTime() const;
     public: string getTag() const;
-    public: string getValue() const;
+    public: string getData() const;
 
     public: string toString() const;
 };

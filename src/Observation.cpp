@@ -6,8 +6,31 @@
 
 using namespace std;
 
-Observation::Observation(time_t time, string tag, string value) {
+// Constructors
+Observation::Observation(time_t time, string tag, string data) {
     this->time = time;
     this->tag = tag;
-    this->value = value;
+    this->data = data;
+}
+
+// Getters
+time_t Observation::getTime() const {
+    return this->time;
+}
+
+string Observation::getTag() const {
+    return this->tag;
+}
+
+string Observation::getData() const {
+    return this->data;
+}
+
+// Methods
+string Observation::toString() const {
+    return to_string(this->time) 
+    + ", " 
+    + this->tag 
+    + ", " 
+    + this->data;
 }

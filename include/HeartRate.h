@@ -9,9 +9,10 @@ using namespace std;
 
 class HeartRate : public Observation {
     private: time_t time;
-    private: string tag;
+    private: string tag = "bpm";
     private: int heartRate;
 
-    public: HeartRate()
+    public: HeartRate(time_t time, int heartRate) : Observation(time, "bpm", to_string(heartRate));
+
 };
 #endif
