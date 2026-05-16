@@ -54,7 +54,7 @@ class Identity {
     public: string toCSV() const {
         return lastName + ", " + firstName + ", " + dateOfBirth;
     }
-
+    
     // Helper Methods
     private: static string toLowerCase(string text) {
         transform(text.begin(), text.end(), text.begin(), ::tolower);
