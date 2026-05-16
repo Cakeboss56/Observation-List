@@ -54,7 +54,11 @@ class Identity {
     public: string toCSV() const {
         return lastName + ", " + firstName + ", " + dateOfBirth;
     }
-    
+
+    public: string toString() const {
+        return firstName + " " + lastName + ", " + dateOfBirth;
+    }
+
     // Helper Methods
     private: static string toLowerCase(string text) {
         transform(text.begin(), text.end(), text.begin(), ::tolower);
@@ -223,7 +227,7 @@ class PatientList {
         return true;
     }
 
-    public: Patient* find(const Identity& identity) {
+    public: Patient* findPatient(const Identity& identity) {
         for (int index = 0; index < patients.size(); index++) {
             if (patients[index].matches(identity)) {
                 return &patients[index];
@@ -232,4 +236,12 @@ class PatientList {
 
         return nullptr;
     }
+
+    public: vector<Patient*> findPatients(const Name& n)
 };
+
+void run()
+
+int main() {
+
+}
