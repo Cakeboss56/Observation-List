@@ -33,13 +33,13 @@ class Identity {
     }
 
     // Methods
-    public: bool matches(Identity other) {
+    public: bool matches(const Identity& other) const {
         return (this->lastName == other.lastName)
         && (this->firstName == other.firstName)
         && (this->dateOfBirth == other.dateOfBirth);
     }
 
-    public: bool isLessThan(Identity other) {
+    public: bool isLessThan(const Identity& other) const {
         if (toLowerCase(this->lastName) != toLowerCase(other.lastName)) {
             return toLowerCase(this->lastName) < toLowerCase(other.lastName);
         }
@@ -48,15 +48,15 @@ class Identity {
             return toLowerCase(this->firstName) < toLowerCase(other.firstName);
         }
 
-        return toLowerCase(this->dateOfBirth) < toLowerCase(other.dateOfBirth);
+        return this->dateOfBirth < other.dateOfBirth;
     }
 
-    public: string toString() {
+    public: string toCSV() const {
         return lastName + ", " + firstName + ", " + dateOfBirth;
     }
 
     // Helper Methods
-    private: string toLowerCase(string text) {
+    private: static string toLowerCase(string text) {
         transform(text.begin(), text.end(), text.begin(), ::tolower);
         return text;
     }
@@ -76,21 +76,69 @@ class Observation {
     }
 
     // Getters
-    public: time_t getTime() {
+    public: time_t getTime() const {
         return this->time;
     }
 
-    public: string getTag() {
+    public: string getTag() const {
         return this->tag;
     }
 
-    public: string getData() {
+    public: string getData() const {
         return this->data;
     }
 
     // Methods
-    public: string toString() {
+    public: bool matches(const Observation& other) const {
+        return (this->time == other.time)
+        && (this->tag ==  other.tag)
+        && (this->data ==  other.data);
+    }
+
+    virtual string toCSV() const {
         return to_string(this->time) + ", " + this->tag + ", " + this->data;
+    }
+
+    virtual string toString() const = 0;
+};
+
+class HeartRate : public Observation{
+    public: HeartRate(time_t time, int heartRate) 
+        : Observation(time, "hr", to_string(heartRate)) {
+    }
+
+    public: string toString() const override {
+        return "Heart Rate: " + getData() + " bpm";
+    }
+};
+
+class BloodPressure : public Observation {
+    public: BloodPressure(time_t time, int systolic, int diastolic) 
+        : Observation(time, "bp", to_string(systolic) + "/" + to_string(diastolic)) {
+    }
+
+    public: string toString() const override {
+        return "Blood Pressure: " + getData() + " bpm";
+    }
+};
+
+class Temperature : public Observation {
+    public: Temperature(time_t time, double temperature)
+        : Observation(time, "temp", to_string(temperature)) {
+    }
+
+    public: string toString() const override {
+        return "Temperature: " + getData() + " F";
+    }
+};
+
+class Weight : public Observation {
+    public: Weight(time_t time, double weight)
+        : Observation(time, "wt", to_string(weight)) {
+    }
+
+    public: string toString() const override {
+        return "Weight: " + getData() + " lbs";
     }
 };
 
@@ -103,8 +151,23 @@ class ObservationList {
     }
 
     // Methods
-    public: void add(Observation* observation) {
+    public: bool add(Observation* observation) {
+        if (observation == nullptr || find(*observation) != nullptr) {
+            return false;
+        }
+
         this->observations.push_back(observation);
+        return true;
+    }
+
+    public: Observation* find(const Observation& observation) {
+        for (int index = 0; index < observations.size(); index++) {
+            if (observations[index]->matches(observation)) {
+                return observations[index];
+            }
+        }
+
+        return nullptr;
     }
 };
 
@@ -118,7 +181,7 @@ class Patient {
     }
 
     // Getters
-    public: Identity getIdentity() {
+    public: Identity getIdentity() const {
         return this->identity;
     }
 
@@ -127,8 +190,46 @@ class Patient {
     }
 
     // Methods
-    public: void addObservaion(Observation* observation) {
+    public: bool matches(const Identity& other) const {
+        return this->identity.matches(other);
+    }
+
+
+    public: void addObservation(Observation* observation) {
         this->observationList.add(observation);
     }
 };
 
+class PatientList {
+    // Instance Variables
+    private: vector<Patient> patients;
+
+    // Constructors
+    public: PatientList() {
+    }
+
+    // Getters
+    public: int getPatientCount() const {
+        return patients.size();
+    }
+
+    // Methods
+    public: bool add(Patient patient) {
+        if (find(patient.getIdentity()) != nullptr) {
+            return false;
+        }
+
+        patients.push_back(patient);
+        return true;
+    }
+
+    public: Patient* find(const Identity& identity) {
+        for (int index = 0; index < patients.size(); index++) {
+            if (patients[index].matches(identity)) {
+                return &patients[index];
+            }
+        }
+
+        return nullptr;
+    }
+};
