@@ -4,7 +4,7 @@
 using namespace std;
 
 // Constructors
-Patient::Patient(Identity identity) : identity(identity) {
+Patient::Patient(Identity identity, vector<Observation> observations) : identity(identity) {
 }
 
 // Getters
